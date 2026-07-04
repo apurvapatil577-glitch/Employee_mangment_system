@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Employee</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100">
+
+<div class="max-w-xl mx-auto bg-white p-8 mt-10 rounded shadow">
+
+<h2 class="text-2xl font-bold mb-5">
+Edit Employee
+</h2>
+
+<form action="/update/{{ employee.id }}" method="post">
+
+<label>Username</label>
+<input type="text"
+name="username"
+value="{{ employee.username }}"
+class="w-full border p-2 mb-3">
+
+<label>First Name</label>
+<input type="text"
+name="first_name"
+value="{{ employee.first_name }}"
+class="w-full border p-2 mb-3">
+
+<label>Email</label>
+<input type="email"
+name="email"
+value="{{ employee.email }}"
+class="w-full border p-2 mb-3">
+
+<label>Country</label>
+<input type="text"
+name="country"
+value="{{ employee.country }}"
+class="w-full border p-2 mb-3">
+
+<label>State</label>
+<input type="text"
+name="state"
+value="{{ employee.state }}"
+class="w-full border p-2 mb-3">
+
+<label>City</label>
+<input type="text"
+name="city"
+value="{{ employee.city }}"
+class="w-full border p-2 mb-3">
+
+<button
+type="submit"
+class="bg-yellow-500 text-white px-5 py-2 rounded">
+Update Employee
+</button>
+
+<a href="/employees"
+class="bg-green-600 text-white px-4 py-2 rounded">
+Back
+</a> 
+
+</form>   
+               
+</div>
+
+</body>
+</html>

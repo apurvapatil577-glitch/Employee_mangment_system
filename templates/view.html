@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>View Employee</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100">
+
+<div class="max-w-4xl mx-auto bg-white p-8 mt-10 rounded shadow">
+
+<h2 class="text-3xl font-bold mb-5">Employee Details</h2>
+
+<p><b>ID:</b> {{ employee.id }}</p>
+<p><b>Username:</b> {{ employee.username }}</p>
+<p><b>First Name:</b> {{ employee.first_name }}</p>
+<p><b>Email:</b> {{ employee.email }}</p>
+<p><b>Country:</b> {{ employee.country }}</p>
+<p><b>State:</b> {{ employee.state }}</p>
+<p><b>City:</b> {{ employee.city }}</p>
+
+<hr class="my-5">
+
+<h3 class="font-bold">Photo</h3>
+
+<img src="/uploads/{{ employee.photo }}"
+     class="w-48 rounded border">
+
+<br>
+
+<h3 class="font-bold">Resume</h3>
+
+<a href="/uploads/{{ employee.resume }}"
+target="_blank"
+class="bg-blue-500 text-white px-4 py-2 rounded">
+View Resume
+</a>
+
+<br><br>
+
+<h3 class="font-bold">Video</h3>
+
+<video width="400" controls>
+    <source src="/uploads/{{ employee.video }}">
+</video>
+
+<br><br>
+
+<a href="/employees"
+class="bg-green-600 text-white px-4 py-2 rounded">
+Back
+</a>
+
+</div>
+
+</body>
+</html>

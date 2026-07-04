@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Employee Registration Form</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+.valid{
+    border:2px solid green !important;
+}
+.invalid{
+    border:2px solid red !important;
+}
+</style>
+</head>
+
+<body class="bg-gray-100 py-10">
+
+<div class="max-w-5xl mx-auto bg-white shadow-lg rounded-lg p-8">
+
+<h2 class="text-3xl font-bold text-center mb-8">
+    Employee Registration Form
+</h2>
+
+<form id="employeeForm"
+      action="/register"
+      method="POST"
+      enctype="multipart/form-data">
+
+<!-- Username & Password -->
+
+<div class="grid grid-cols-2 gap-4 mb-5">
+
+    <!-- Username -->
+    <div>
+
+        <label class="font-semibold">
+            Username
+        </label>
+
+       <input
+    type="text"
+    name="username"
+    required
+    minlength="3"
+    class="w-full border rounded-lg p-2 mt-1">
+
+        <p id="usernameMsg"
+           class="text-sm mt-1">
+        </p>
+
+    </div>
+
+    <!-- Password -->
+    <div>
+
+        <label class="font-semibold">
+            Password
+        </label>
+
+        <div class="relative">
+
+            <input
+                type="password"
+                id="password"
+                name="password"
+                class="w-full border rounded-lg p-2 mt-1 pr-12">
+
+            <button
+                type="button"
+                onclick="togglePassword()"
+                class="absolute right-3 top-4">
+
+                👁️
+
+            </button>
+
+        </div>
+
+        <div id="passwordRules"
+             class="text-sm mt-2 space-y-1">
+
+            <p id="lengthRule">
+                ❌ 8–12 Characters
+            </p>
+
+            <p id="upperRule">
+                ❌ Uppercase Letter
+            </p>
+
+            <p id="lowerRule">
+                ❌ Lowercase Letter
+            </p>
+
+            <p id="numberRule">
+                ❌ Number
+            </p>
+
+            <p id="specialRule">
+                ❌ Special Symbol
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Employee Name -->
+<div class="grid grid-cols-3 gap-4 mb-5">
+
+    <div>
+
+        <label class="font-semibold">
+            First Name
+        </label>
+
+        <input
+            type="text"
+            name="first_name"
+            required
+            class="w-full border rounded-lg p-2 mt-1">
+
+    </div>
+
+    <div>
+
+        <label class="font-semibold">
+            Middle Name
+        </label>
+
+        <input
+            type="text"
+            name="middle_name"
+            class="w-full border rounded-lg p-2 mt-1">
+
+    </div>
+
+    <div>
+
+        <label class="font-semibold">
+            Last Name
+        </label>
+
+        <input
+            type="text"
+            name="last_name"
+            required
+            class="w-full border rounded-lg p-2 mt-1">
+
+    </div>
+
+</div>
+
+<!-- DOB & Email -->
+<div class="grid grid-cols-2 gap-4 mb-5">
+
+    <div>
+
+        <label class="font-semibold">
+            Date of Birth
+        </label>
+
+        <input
+            type="date"
+            id="dob"
+            name="dob"
+            class="w-full border rounded-lg p-2 mt-1">
+
+        <p id="dobMsg"
+           class="text-sm mt-1">
+        </p>
+
+    </div>
+
+    <div>
+
+        <label class="font-semibold">
+            Email
+        </label>
+<input
+    type="email"
+    name="email"
+    required
+    class="w-full border rounded-lg p-2 mt-1">
+
+    </div>
+
+</div>
+
+<!-- Country Code & Phone -->
+<div class="grid grid-cols-2 gap-4 mb-5">
+
+    <div>
+
+        <label class="font-semibold">
+            Country
+        </label>
+
+        <select
+            id="countryCode"
+            class="w-full border rounded-lg p-2 mt-1"
+            onchange="changeCode()">
+
+            <option value="+91">India</option>
+            <option value="+1">USA</option>
+            <option value="+44">UK</option>
+            <option value="+61">Australia</option>
+
+        </select>
+
+    </div>
+
+    <div>
+
+        <label class="font-semibold">
+            Phone Number
+        </label>
+
+        <div class="flex mt-1">
+
+            <input
+                type="text"
+                id="code"
+                value="+91"
+                readonly
+                class="w-20 border rounded-lg p-2 bg-gray-100">
+
+            <input
+                type="text"
+                name="phone"
+                maxlength="10"
+                placeholder="Enter Phone Number"
+                class="w-full border rounded-lg p-2 ml-2">
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+/* Username Unique Check */
+const existingUsers = [
+    "admin",
+    "john",
+    "avdhut"
+];
+
+document.getElementById("username")
+.addEventListener("input", function(){
+
+    const user = this.value.trim();
+
+    const msg = document.getElementById("usernameMsg");
+
+    if(existingUsers.includes(user.toLowerCase())){
+
+        msg.innerHTML = "❌ Username already exists";
+        msg.className = "text-red-600 text-sm";
+
+    }
+    else{
+
+        msg.innerHTML = "✅ Username available";
+        msg.className = "text-green-600 text-sm";
+
+    }
+
+});
+
+/* Password Show Hide */
+function togglePassword(){
+
+    let pass = document.getElementById("password");
+
+    pass.type =
+    pass.type === "password"
+    ? "text"
+    : "password";
+
+}
+
+/* Password Live Validation */
+document.getElementById("password")
+.addEventListener("input", function(){
+
+    let pass = this.value;
+
+    let length =
+    pass.length >= 8 &&
+    pass.length <= 12;
+
+    let upper =
+    /[A-Z]/.test(pass);
+
+    let lower =
+    /[a-z]/.test(pass);
+
+    let number =
+    /[0-9]/.test(pass);
+
+    let special =
+    /[!@#$%^&*(),.?":{}|<>]/.test(pass);
+
+    updateRule("lengthRule", length);
+    updateRule("upperRule", upper);
+    updateRule("lowerRule", lower);
+    updateRule("numberRule", number);
+    updateRule("specialRule", special);
+
+    if(length && upper && lower && number && special){
+
+        this.classList.remove("invalid");
+        this.classList.add("valid");
+    }
+    else{
+
+        this.classList.remove("valid");
+        this.classList.add("invalid");
+
+    }
+
+});
+
+function updateRule(id, status){
+
+    document.getElementById(id).innerHTML =
+    status
+    ? "✅ " + document.getElementById(id).innerText.substring(2)
+    : "❌ " + document.getElementById(id).innerText.substring(2);
+
+}
+
+/* Age Validation */
+document.getElementById("dob")
+.addEventListener("change", function(){
+
+    const dob = new Date(this.value);
+
+    const today = new Date();
+
+    let age =
+    today.getFullYear() -
+    dob.getFullYear();
+
+    const m =
+    today.getMonth() -
+    dob.getMonth();
+
+    if(m < 0 ||
+      (m === 0 &&
+       today.getDate() < dob.getDate())){
+
+        age--;
+
+    }
+
+    const msg =
+    document.getElementById("dobMsg");
+
+    if(age < 18){
+
+        msg.innerHTML =
+        "❌ Employee must be 18+";
+
+        msg.className =
+        "text-red-600 text-sm";
+
+        this.classList.add("invalid");
+
+    }
+    else{
+
+        msg.innerHTML =
+        "✅ Valid Age";
+
+        msg.className =
+        "text-green-600 text-sm";
+
+        this.classList.remove("invalid");
+        this.classList.add("valid");
+
+    }
+
+});
+
+function changeCode(){
+
+    document.getElementById("code").value =
+    document.getElementById("countryCode").value;
+
+}
+
+</script>
+<!-- Gender -->
+
+<div class="mb-5">
+
+    <label class="font-semibold">
+        Gender
+    </label>
+
+    <div class="flex gap-6 mt-2">
+
+        <label>
+            <input type="radio"
+                   name="gender"
+                   value="Male"
+                   required>
+
+            Male
+        </label>
+
+        <label>
+            <input type="radio"
+                   name="gender"
+                   value="Female">
+
+            Female
+        </label>
+
+        <label>
+            <input type="radio"
+                   name="gender"
+                   value="Other">
+
+            Other
+        </label>
+
+    </div>
+
+</div>
+
+<!-- Local Address -->
+<h3 class="text-xl font-bold mb-3">
+    Local Address
+</h3>
+
+<div class="mb-5">
+
+    <textarea
+        id="local_address"
+        name="local_address"
+        rows="3"
+        placeholder="Enter Local Address"
+        class="w-full border rounded-lg p-2">
+    </textarea>
+
+</div>
+
+<!-- Local Country State City -->
+<div class="grid grid-cols-3 gap-4 mb-5">
+
+    <!-- Country -->
+    <div>
+
+        <label class="font-semibold">
+            Country
+        </label>
+
+        <select id="country"
+                name="country"
+                class="w-full border rounded-lg p-2 mt-1"
+                onchange="loadStates()">
+
+            <option value="">
+                Select Country
+            </option>
+
+            <option value="India">
+                India
+            </option>
+
+            <option value="USA">
+                USA
+            </option>
+
+            <option value="Japan">
+                Japan
+            </option>
+
+        </select>
+
+    </div>
+
+    <!-- State -->
+    <div>
+
+        <label class="font-semibold">
+            State
+        </label>
+
+        <select id="state"
+                name="state"
+                class="w-full border rounded-lg p-2 mt-1"
+                onchange="loadCities()">
+
+            <option value="">
+                Select State
+            </option>
+
+        </select>
+
+    </div>
+
+    <!-- City -->
+    <div>
+
+        <label class="font-semibold">
+            City
+        </label>
+
+        <select id="city"
+                name="city"
+                class="w-full border rounded-lg p-2 mt-1">
+
+            <option value="">
+                Select City
+            </option>
+
+        </select>
+
+    </div>
+
+</div>
+
+<!-- Permanent Address -->
+
+<h3 class="text-xl font-bold mb-3">
+    Permanent Address
+</h3>
+
+<div class="mb-5">
+
+    <label class="flex items-center gap-2 font-semibold">
+
+        <input type="checkbox"
+               id="sameAddress"
+               onclick="copyAddress()">
+
+        Same as Local Address
+
+    </label>
+
+</div>
+
+<div class="mb-5">
+
+    <textarea
+        id="permanent_address"
+        name="permanent_address"
+        rows="3"
+        placeholder="Enter Permanent Address"
+        class="w-full border rounded-lg p-2">
+    </textarea>
+
+</div>
+
+<!-- Permanent Country State City -->
+
+<div class="grid grid-cols-3 gap-4 mb-5">
+
+    <!-- Permanent Country -->
+    <div>
+
+        <label class="font-semibold">
+            Country
+        </label>
+
+        <select id="per_country"
+                name="per_country"
+                class="w-full border rounded-lg p-2 mt-1"
+                onchange="loadPerStates()">
+
+            <option value="">
+                Select Country
+            </option>
+
+            <option value="India">
+                India
+            </option>
+
+            <option value="USA">
+                USA
+            </option>
+
+            <option value="Japan">
+                Japan
+            </option>
+
+        </select>
+
+    </div>
+
+    <!-- Permanent State -->
+    <div>
+
+        <label class="font-semibold">
+            State
+        </label>
+
+        <select id="per_state"
+                name="per_state"
+                class="w-full border rounded-lg p-2 mt-1"
+                onchange="loadPerCities()">
+
+            <option value="">
+                Select State
+            </option>
+
+        </select>
+
+    </div>
+
+    <!-- Permanent City -->
+    <div>
+
+        <label class="font-semibold">
+            City
+        </label>
+
+        <select id="per_city"
+                name="per_city"
+                class="w-full border rounded-lg p-2 mt-1">
+
+            <option value="">
+                Select City
+            </option>
+
+        </select>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* Country State City Data */
+const data = {
+
+    India: {
+
+        Maharashtra: [
+            "Mumbai",
+            "Pune",
+            "Kolhapur",
+            "Nagpur"
+        ],
+
+        Gujarat: [
+            "Ahmedabad",
+            "Surat"
+        ]
+
+    },
+
+    USA: {
+
+        California: [
+            "Los Angeles",
+            "San Francisco"
+        ],
+
+        Texas: [
+            "Houston",
+            "Dallas"
+        ]
+
+    },
+
+    Japan: {
+
+        Tokyo: [
+            "Shinjuku",
+            "Shibuya"
+        ],
+
+        Osaka: [
+            "Sakai",
+            "Hirakata"
+        ]
+
+    }
+
+};
+
+/* Local States */
+function loadStates(){
+
+    let country =
+    document.getElementById("country").value;
+
+    let state =
+    document.getElementById("state");
+
+    state.innerHTML =
+    "<option value=''>Select State</option>";
+
+    document.getElementById("city").innerHTML =
+    "<option value=''>Select City</option>";
+
+    if(!country) return;
+
+    for(let s in data[country]){
+
+        state.innerHTML +=
+        `<option value="${s}">
+            ${s}
+         </option>`;
+
+    }
+
+}
+
+/* Local Cities */
+function loadCities(){
+
+    let country =
+    document.getElementById("country").value;
+
+    let state =
+    document.getElementById("state").value;
+
+    let city =
+    document.getElementById("city");
+
+    city.innerHTML =
+    "<option value=''>Select City</option>";
+
+    if(!country || !state) return;
+
+    data[country][state]
+    .forEach(function(c){
+
+        city.innerHTML +=
+        `<option value="${c}">
+            ${c}
+         </option>`;
+
+    });
+
+}
+
+/* Permanent States */
+function loadPerStates(){
+
+    let country =
+    document.getElementById("per_country").value;
+
+    let state =
+    document.getElementById("per_state");
+
+    state.innerHTML =
+    "<option value=''>Select State</option>";
+
+    document.getElementById("per_city").innerHTML =
+    "<option value=''>Select City</option>";
+
+    if(!country) return;
+
+    for(let s in data[country]){
+
+        state.innerHTML +=
+        `<option value="${s}">
+            ${s}
+         </option>`;
+
+    }
+
+}
+
+/* Permanent Cities */
+function loadPerCities(){
+
+    let country =
+    document.getElementById("per_country").value;
+
+    let state =
+    document.getElementById("per_state").value;
+
+    let city =
+    document.getElementById("per_city");
+
+    city.innerHTML =
+    "<option value=''>Select City</option>";
+
+    if(!country || !state) return;
+
+    data[country][state]
+    .forEach(function(c){
+
+        city.innerHTML +=
+        `<option value="${c}">
+            ${c}
+         </option>`;
+
+    });
+
+}
+
+/* Same As Local Address */
+function copyAddress(){
+
+    let checked =
+    document.getElementById("sameAddress").checked;
+
+    if(checked){
+
+        document.getElementById("permanent_address").value =
+        document.getElementById("local_address").value;
+
+        document.getElementById("per_country").value =
+        document.getElementById("country").value;
+
+        loadPerStates();
+
+        document.getElementById("per_state").value =
+        document.getElementById("state").value;
+
+        loadPerCities();
+
+        document.getElementById("per_city").value =
+        document.getElementById("city").value;
+
+    }
+    else{
+
+        document.getElementById("permanent_address").value = "";
+
+        document.getElementById("per_country").value = "";
+
+        document.getElementById("per_state").innerHTML =
+        "<option value=''>Select State</option>";
+
+        document.getElementById("per_city").innerHTML =
+        "<option value=''>Select City</option>";
+
+    }
+
+}
+
+</script>
+
+<!-- Skills -->
+<h3 class="text-xl font-bold mb-3">
+    Skills
+</h3>
+
+<div class="grid grid-cols-3 gap-2 mb-5">
+
+    <label>
+        <input type="checkbox" name="skills" value="Python">
+        Python
+    </label>
+
+    <label>
+        <input type="checkbox" name="skills" value="AI">
+        AI
+    </label>
+
+    <label>
+        <input type="checkbox" name="skills" value="Java">
+        Java
+    </label>
+
+    <label>
+        <input type="checkbox" name="skills" value="Cloud Computing">
+        Cloud Computing
+    </label>
+
+    <label>
+        <input type="checkbox" name="skills" value="Full Stack">
+        Full Stack
+    </label>
+
+    <label>
+        <input type="checkbox" name="skills" value="ML">
+        ML
+    </label>
+
+</div>
+
+<!-- File Upload -->
+<h3 class="text-xl font-bold mb-3">
+    Attachments
+</h3>
+
+<div class="space-y-4 mb-6">
+
+    <!-- Resume -->
+    <div>
+
+        <label class="font-semibold">
+            Resume (PDF only, Max 1MB)
+        </label>
+
+        <input
+            type="file"
+            id="resume"
+            name="resume"
+            accept=".pdf"
+            class="block mt-2"required>
+
+        <p id="resumeMsg" class="text-sm mt-1"></p>
+
+    </div>
+
+    <!-- Photo -->
+    <div>
+
+        <label class="font-semibold">
+            Photo (JPG / JPEG / PNG)
+        </label>
+
+        <input
+            type="file"
+            id="photo"
+            name="photo"
+            accept=".jpg,.jpeg,.png"
+            class="block mt-2"required>
+
+        <p id="photoMsg" class="text-sm mt-1"></p>
+
+    </div>
+
+    <!-- Video -->
+    <div>
+
+        <label class="font-semibold">
+            Video (MP4 only, Max 10MB)
+        </label>
+
+        <input
+            type="file"
+            id="video"
+            name="video"
+            accept=".mp4"
+            class="block mt-2"required>
+
+        <p id="videoMsg" class="text-sm mt-1"></p>
+
+    </div>
+
+</div>
+
+<!-- Buttons -->
+<div class="flex justify-center gap-5">
+
+    <button
+        type="submit"
+        class="bg-green-600 text-white px-8 py-2 rounded-lg hover:bg-green-700">
+
+        Save
+
+    </button>
+
+    <button
+        type="reset"
+        class="bg-red-600 text-white px-8 py-2 rounded-lg hover:bg-red-700">
+
+        Cancel
+
+    </button>
+
+    <a href="/dashboard"
+class="bg-green-600 text-white px-4 py-2 rounded">
+Back
+</a>
+
+</div>
+
+</form>
+</div>
+
+
+</div>
+
+
+<script>
+
+/* Resume Validation */
+document.getElementById("resume")
+.addEventListener("change", function(){
+
+    const file = this.files[0];
+    const msg = document.getElementById("resumeMsg");
+
+    if(!file) return;
+
+    if(file.type !== "application/pdf"){
+
+        msg.innerHTML = "❌ Only PDF allowed";
+        msg.className = "text-red-600 text-sm";
+
+        this.value = "";
+
+        return;
+    }
+
+    if(file.size > 1024 * 1024){
+
+        msg.innerHTML = "❌ PDF must be under 1MB";
+        msg.className = "text-red-600 text-sm";
+
+        this.value = "";
+
+        return;
+    }
+
+    msg.innerHTML = "✅ Valid Resume";
+    msg.className = "text-green-600 text-sm";
+
+});
+
+/* Photo Validation */
+document.getElementById("photo")
+.addEventListener("change", function(){
+
+    const file = this.files[0];
+    const msg = document.getElementById("photoMsg");
+
+    if(!file) return;
+
+    const types = [
+        "image/jpeg",
+        "image/jpg",
+        "image/png"
+    ];
+
+    if(!types.includes(file.type)){
+
+        msg.innerHTML = "❌ JPG/JPEG/PNG only";
+        msg.className = "text-red-600 text-sm";
+
+        this.value = "";
+
+        return;
+    }
+
+    if(file.size > 2 * 1024 * 1024){
+
+        msg.innerHTML = "❌ Photo must be under 2MB";
+        msg.className = "text-red-600 text-sm";
+
+        this.value = "";
+
+        return;
+    }
+
+    msg.innerHTML = "✅ Valid Photo";
+    msg.className = "text-green-600 text-sm";
+
+});
+
+/* Video Validation */
+document.getElementById("video")
+.addEventListener("change", function(){
+
+    const file = this.files[0];
+    const msg = document.getElementById("videoMsg");
+
+    if(!file) return;
+
+    if(file.type !== "video/mp4"){
+
+        msg.innerHTML = "❌ Only MP4 allowed";
+        msg.className = "text-red-600 text-sm";
+
+        this.value = "";
+
+        return;
+    }
+
+    if(file.size > 10 * 1024 * 1024){
+
+        msg.innerHTML = "❌ Video must be under 10MB";
+        msg.className = "text-red-600 text-sm";
+
+        this.value = "";
+
+        return;
+    }
+
+    msg.innerHTML = "✅ Valid Video";
+    msg.className = "text-green-600 text-sm";
+
+});
+</script>
+</body>
+</html>

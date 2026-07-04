@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100">
+
+<!-- Navbar -->
+<nav class="bg-blue-600 text-white p-4">
+    <div class="flex gap-6">
+
+        <a href="/dashboard" class="font-bold">
+            Dashboard
+        </a>
+       <a href="/register-page">
+          Registration Form
+       </a>
+
+        <a href="/employees">
+            Employee List
+        </a>
+
+        <a href="/logout">
+            Logout
+        </a>
+
+    </div>
+</nav>
+
+<!-- Dashboard Content -->
+<div class="max-w-5xl mx-auto mt-10">
+
+    <h1 class="text-3xl font-bold mb-5">
+        Admin Dashboard
+    </h1>
+
+    <div class="bg-white p-6 rounded shadow">
+
+        <h2 class="text-xl font-semibold">
+            Total Employees
+        </h2>
+
+        <p class="text-5xl mt-4">
+            {{ total_employees }}
+        </p>
+
+    </div>
+
+</div>
+
+</body>
+</html>
